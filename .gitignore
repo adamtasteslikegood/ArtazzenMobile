@@ -5,7 +5,6 @@
 # Xcode
 xcuserdata/
 DerivedData/
-*.xcodeproj
 *.xcworkspace
 !default.xcworkspace
 

@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "ArtazzenMobile",
-    platforms: [.iOS(.v17)],
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .executable(name: "ArtazzenMobile", targets: ["ArtazzenMobile"]),
     ],

@@ -59,7 +59,9 @@ struct ArtworkDetailView: View {
             }
         }
         .navigationTitle(artwork.title)
-        .navigationBarTitleDisplayMode(.inline)
+        #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+        #endif
     }
 }
 

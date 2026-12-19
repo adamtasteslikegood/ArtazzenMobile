@@ -1,3 +1,14 @@
 # ArtazzenMobile
 
-A SwiftUI iOS 17+ client for the [Artazzen](https://artazzen.com) gallery — an artwork gallery and curation platform. This app talks to the FastAPI backend defined in the `ArtazzenDotCom` web-app repository; the backend API contract (routes, request/response shapes) lives there and is documented in that repo's `CLAUDE.md` route map. This package was extracted verbatim from `ArtazzenDotCom` on 2026-08-19 and cannot be built on Linux — it requires Xcode.
+A SwiftUI iOS 17+ client for the [Artazzen](https://artazzen.com) artwork gallery
+and curation platform. Requires macOS and Xcode; Linux is not supported.
+
+Open `ArtazzenMobile.xcodeproj`, choose the `ArtazzenMobile` scheme and an iPhone
+or iPad simulator, then press Run. See [QUICKSTART.md](QUICKSTART.md) for device
+signing, verification commands, and optional macOS 14+ Swift package support.
+
+The app currently provides a static UI shell. Its API client targets the FastAPI
+backend in the `ArtazzenDotCom` repository, but screens do not yet load or save
+backend data. The API contract is documented in that repository.
+
+The source package was extracted from `ArtazzenDotCom` on 2026-08-19.

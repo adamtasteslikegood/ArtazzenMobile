@@ -11,8 +11,8 @@ struct GalleryView: View {
     var filtered: [Artwork] {
         artworks.filter { art in
             art.status == .approved
-            && (selectedCollection == nil || art.collection == selectedCollection)
-            && (searchText.isEmpty || art.title.lowercased().contains(searchText.lowercased()))
+                && (selectedCollection == nil || art.collection == selectedCollection)
+                && (searchText.isEmpty || art.title.lowercased().contains(searchText.lowercased()))
         }
     }
 
@@ -32,7 +32,7 @@ struct GalleryView: View {
             .searchable(text: $searchText, prompt: "Search artwork")
             .toolbar {
                 if !collections.isEmpty {
-                    ToolbarItem(placement: .topBarTrailing) {
+                    ToolbarItem(placement: .primaryAction) {
                         Menu {
                             Button("All Collections") { selectedCollection = nil }
                             ForEach(collections, id: \.self) { col in

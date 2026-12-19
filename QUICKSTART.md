@@ -1,33 +1,44 @@
 # Quickstart
 
-ArtazzenMobile is a SwiftUI iOS 17+ Swift Package and requires macOS with Xcode. The package is not expected to build on Linux.
+ArtazzenMobile targets iOS 17+ and requires macOS with Xcode. The Swift package also
+supports macOS 14+. Linux is not supported.
 
-## Requirements
+## Run on iPhone or iPad
 
-- Xcode with an iOS 17+ SDK and an available iOS Simulator
-- Homebrew (for SwiftLint and swift-format)
+1. Open `ArtazzenMobile.xcodeproj` in Xcode (rather than `Package.swift`).
+2. Select the shared `ArtazzenMobile` scheme and an installed iPhone or iPad simulator.
+3. Press Run (Command-R).
 
-## Run locally
+For a physical device, select your development team in the app target's Signing &
+Capabilities settings, use a bundle identifier registered to your team, and select
+your connected device. Simulator builds do not need a development team.
 
-```sh
-git clone https://github.com/adamtasteslikegood/ArtazzenMobile.git
-cd ArtazzenMobile
-# Match the versions CI uses (see .github/workflows/ci.yml). Plain `brew
-# install swiftlint swift-format` can drift into new default-on SwiftLint
-# rules that fail the strict gate; verify with `swiftlint version`.
-brew install swiftlint swift-format
-open Package.swift
-```
+The Xcode project provides the app bundle, generated Info.plist, launch screen,
+and hosted unit-test target. It compiles the existing Sources directory directly;
+there is no duplicate copy of the app source. When adding source files, add them to
+the appropriate Xcode target as well as the package directory.
 
-Select the `ArtazzenMobile` scheme and an iOS 17+ Simulator in Xcode, then run the app. Configure any backend credentials through the app's settings; never commit credentials.
+The app currently displays a static UI shell. Backend configuration, loading,
+saving, uploading, and AI generation are not wired up yet.
+
+## Optional macOS package
+
+Open `Package.swift`, select the package executable scheme and My Mac, then Run.
+The package declares macOS 14 as its minimum version and uses AppKit for photo
+previews. The iOS app project remains the primary entry point for iOS development.
+A standard Swift Package executable does not provide an installable iOS app bundle.
 
 ## Verify a change
+
+Install SwiftLint and swift-format (match the versions pinned in
+`.github/workflows/ci.yml`), then run:
 
 ```sh
 swiftlint lint --strict --config .swiftlint.yml
 swift-format lint --recursive --strict --configuration .swift-format Sources Tests
-xcodebuild -scheme ArtazzenMobile -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' test
-xcodebuild -scheme ArtazzenMobile -destination 'generic/platform=iOS' build
+xcodebuild -project ArtazzenMobile.xcodeproj -scheme ArtazzenMobile -destination 'platform=iOS Simulator,name=iPhone 15,OS=latest' test
+xcodebuild -project ArtazzenMobile.xcodeproj -scheme ArtazzenMobile -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
 ```
 
-If the simulator name differs on your machine, replace it with one shown by `xcrun simctl list devices`.
+Replace the simulator name with one installed on your machine. The unsigned generic
+iOS build checks compilation; running on a physical device requires signing.

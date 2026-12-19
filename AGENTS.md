@@ -2,12 +2,13 @@
 
 ## Project
 
-ArtazzenMobile is a SwiftUI iOS 17+ Swift Package. `Sources/` contains the executable app, and `Tests/ArtazzenMobileTests/` contains XCTest coverage. The app consumes the Artazzen backend API; preserve the existing API shapes unless a change explicitly updates that contract.
+ArtazzenMobile is a SwiftUI iOS 17+ app with an Xcode project and a Swift Package supporting macOS 14+. Open `ArtazzenMobile.xcodeproj` for iOS development; opening `Package.swift` alone does not create an iOS app bundle. `Sources/` contains the executable app, and `Tests/ArtazzenMobileTests/` contains XCTest coverage. The app consumes the Artazzen backend API; preserve the existing API shapes unless a change explicitly updates that contract.
 
 ## Codebase map
 
-Swift 5.9, SwiftUI-only (UIKit appears only for `PhotosPicker`/`UIImage` in CaptureView), no third-party dependencies.
+Swift 5.9, SwiftUI views with PhotosUI, no third-party dependencies. CaptureView conditionally uses UIKit/UIImage on iOS and AppKit/NSImage on macOS.
 
+- `ArtazzenMobile.xcodeproj` — iOS app and hosted XCTest targets, shared `ArtazzenMobile` scheme; maintain source membership when adding files.
 - `Sources/ArtazzenMobileApp.swift` — app entry; `WindowGroup` → `MainTabView`.
 - `Sources/Views/MainTabView.swift` — `TabView` with 5 tabs: Queue, Review (swipe deck), Capture, Gallery, Settings. Global tint `Color.azTeal`.
 - `Sources/Models/` — `Artwork` (core model), `AIConfig`, `DesignTokens` (palette + fonts).

@@ -26,7 +26,7 @@ struct QueueView: View {
             .navigationTitle("Queue")
             .searchable(text: $searchText, prompt: "Search artwork")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button("All") { statusFilter = nil }
                         ForEach(Artwork.ArtworkStatus.allCases, id: \.self) { s in

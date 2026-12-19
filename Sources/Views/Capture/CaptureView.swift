@@ -1,6 +1,11 @@
 import PhotosUI
 import SwiftUI
-import UIKit
+
+#if canImport(UIKit)
+    import UIKit
+#elseif canImport(AppKit)
+    import AppKit
+#endif
 
 struct CaptureView: View {
     @State private var selectedItem: PhotosPickerItem?
@@ -8,11 +13,22 @@ struct CaptureView: View {
     @State private var isProcessing = false
     @State private var generatedArtwork: Artwork?
 
+    private var previewImage: Image? {
+        guard let imageData else { return nil }
+        #if canImport(UIKit)
+            return UIImage(data: imageData).map { Image(uiImage: $0) }
+        #elseif canImport(AppKit)
+            return NSImage(data: imageData).map { Image(nsImage: $0) }
+        #else
+            return nil
+        #endif
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
-                if let imageData, let uiImage = UIImage(data: imageData) {
-                    Image(uiImage: uiImage)
+                if let previewImage {
+                    previewImage
                         .resizable()
                         .scaledToFit()
                         .frame(maxHeight: 300)
@@ -35,7 +51,7 @@ struct CaptureView: View {
             .padding()
             .navigationTitle("Capture")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .primaryAction) {
                     PhotosPicker(selection: $selectedItem, matching: .images) {
                         Label("Choose", systemImage: "photo.on.rectangle")
                     }
